@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@family.</title>
+    <style>
+        body { 
+            background: #000; 
+            color: #fff; 
+            font-family: 'Consolas', 'Monaco', 'Lucida Console', 'Courier New', monospace; 
+            font-size: 18px; 
+            line-height: 1.6; 
+            max-width: 600px; 
+            margin: 40px auto; 
+            padding: 20px; 
+        }
+        img { 
+            width: 100%; 
+            height: auto; 
+        }
+
+        /* --- SECURE PORTAL STYLES --- */
+        #secure-team-wrapper {
+            margin-top: 20px;
+        }
+        .portal-logged-out {
+            border: 1px dashed #d4af37;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Official Design Google Sign-In Button styling */
+        .official-google-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #fff;
+            color: #1f1f1f;
+            border: 1px solid #747775;
+            border-radius: 4px;
+            padding: 0 12px;
+            height: 40px;
+            font-family: "Roboto", arial, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.25px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color .218s, border-color .218s, box-shadow .218s;
+        }
+        .official-google-btn:hover {
+            background-color: #f7f9fa;
+            border-color: #ccc;
+        }
+        .official-google-btn:active {
+            background-color: #e8eaed;
+        }
+        .official-google-btn svg {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .portal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;
+        }
+        .logout-link {
+            color: #d4af37; font-size: 14px; background: none; border: none;
+            cursor: pointer; font-family: inherit; text-decoration: underline; padding: 0;
+        }
+
+        /* Responsive Grid for Cards */
+        .tutor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        /* The Slipstream Tutor Card */
+        .tutor-card {
+            background: linear-gradient(135deg, #121212, #050505);
+            border: 1px solid #d4af37; border-radius: 12px; padding: 20px;
+            position: relative; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.05);
+        }
+        .exp-badge {
+            position: absolute; top: -10px; right: 15px; background: #d4af37; color: #000;
+            padding: 3px 10px; font-weight: bold; border-radius: 4px; font-size: 12px;
+            font-family: Arial, sans-serif; letter-spacing: 0.5px;
+        }
+        .portrait { width: 90px; height: 90px; background: #222; border-radius: 50%; border: 1px solid #d4af37; margin: 10px auto 15px auto; overflow: hidden; }
+        .portrait img { width: 100%; height: 100%; object-fit: cover; }
+        .tutor-name { text-align: center; font-size: 20px; text-transform: uppercase; margin: 0; letter-spacing: 1.5px; }
+        .subjects { text-align: center; color: #d4af37; font-size: 13px; margin: 6px 0 12px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 12px;}
+        .slaptag { text-align: center; font-weight: bold; letter-spacing: 1px; font-size: 13px; margin-bottom: 10px;}
+        .pitch { text-align: center; font-size: 13px; font-style: italic; color: #ccc; margin-bottom: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 12px; line-height: 1.4;}
+        .quals { font-size: 13px; line-height: 1.5; color: #e0e0e0; }
+        .quals ul { list-style-type: none; padding: 0; margin: 0; }
+        .quals li::before { content: "• "; color: #d4af37; font-weight: bold;}
+    </style>
+</head>
+<body>
+    <h1>@family.</h1>
+    <h2>About</h2>
+    <p>I'm Halex. I founded <b>@family.</b> for high-quality tutoring in South West London. Mathematics and English focus. DBS checked.</p>
+    
+    <h2>Services</h2>
+    <div style="margin-bottom: 15px;">
+        <p style="margin: 0; font-weight: bold;">Tuition Private</p>
+        <p style="margin: 0; font-size: 0.85em;">Add your smaller text for Tuition Private here.</p>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <p style="margin: 0; font-weight: bold;">"My" Club</p>
+        <p style="margin: 0; font-size: 0.85em;">Add your smaller text for "My" Club here.</p>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <p style="margin: 0; font-weight: bold;">Study Club</p>
+        <p style="margin: 0; font-size: 0.85em;">Add your smaller text for Study Club here.</p>
+    </div>
+
+    <h2>Rota <button id="Anywhere_button_iframe" class="anywhere-book-now-button" style=" background-color: #ffffff; color: #000000; border: none; padding: 12px 18px; font-size: 14px; font-weight: 600; border-radius: 6px; cursor: pointer; " data-booking-url="https://atfamily.setmore.com" data-new-tab="false"> Book now </button></h2>   
+    <p style="margin-bottom: 15px;">
+        Daily Homework Club<br>
+        <span style="font-size: smaller; color: #ccc;">Daily, ~7pm.</span>
+    </p>
+    <p style="margin-bottom: 15px;">
+        Boxfit<br>
+        <span style="font-size: smaller; color: #ccc;">Every 1st and 3rd Saturday of the month.</span>
+    </p>
+    <p style="margin-bottom: 15px;">
+        3D Printing Activity<br>
+        <span style="font-size: smaller; color: #ccc;">Monthly.</span>
+    </p>
+    <p style="margin-bottom: 15px;">
+        Seasonal Mocks<br>
+        <span style="font-size: smaller; color: #ccc;">Termly.</span>
+    </p>
+    <p style="margin-bottom: 15px;">
+        Trips<br>
+        <span style="font-size: smaller; color: #ccc;">Termly.</span>
+    </p>
+    <p style="margin-bottom: 15px;">
+        Parent-Tutor Feedback<br>
+        <span style="font-size: smaller; color: #ccc;">Bi - Termly.</span>
+    </p>
+    <h2>Head</h2>
+    <div style="border: 1px solid #333; padding: 15px; border-radius: 8px;">
+        <h3 style="margin:0 0 5px 0;">Halex Dias</h3>
+        <p style="margin:0; font-size: 14px; color:#ccc;">Lead Tutor & Founder. Dedicated to providing bespoke educational support across Mathematics and English.</p>
+    </div>
+
+    <h2>Team</h2>
+    <div id="secure-team-wrapper">
+        <div id="loggedOutView" class="portal-logged-out">
+            <button id="loginBtn" class="official-google-btn">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                    <g>
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    </g>
+                </svg>
+                <span>Sign in with Google</span>
+            </button>
+        </div>
+        <div id="loggedInView" style="display: none;">
+            <div class="portal-header">
+                <span style="font-size: 14px; color: #aaa;">Active Roster</span>
+                <button id="logoutBtn" class="logout-link">Sign Out</button>
+            </div>
+            <div id="tutorCardsContainer" class="tutor-grid"></div>
+        </div>
+    </div>
+
+    <h2>Social media</h2>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24px" height="24px">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24px" height="24px">
+      <path fill="#25D366" d="M12.031 0C5.385 0 .004 5.378.004 12.023c0 2.12.55 4.195 1.594 6.015L.036 24l6.126-1.605c1.766.96 3.76 1.465 5.865 1.465 6.645 0 12.025-5.378 12.025-12.024S18.676 0 12.031 0zm.003 21.821c-1.815 0-3.59-.485-5.145-1.405l-.37-.22-3.82 1l1.015-3.73-.245-.39c-1.01-1.605-1.545-3.465-1.545-5.365 0-5.545 4.515-10.065 10.07-10.065 2.685 0 5.21 1.05 7.11 2.95 1.9 1.905 2.95 4.43 2.95 7.12 0 5.545-4.515 10.065-10.02 10.065zm5.495-7.51c-.305-.155-1.8-.89-2.08-.995-.28-.105-.485-.155-.69.155-.205.31-.785.995-.965 1.205-.18.21-.36.235-.665.08-.305-.155-1.285-.475-2.45-1.52-.905-.81-1.515-1.81-1.695-2.12-.18-.31-.02-.48.135-.63.14-.14.305-.355.455-.53.15-.175.2-.31.3-.515.105-.205.05-.39-.025-.545-.075-.155-.69-1.66-.945-2.275-.27-.6-.535-.515-.69-.525-.155-.01-.33-.01-.535-.01-.205 0-.535.08-.815.385-.28.31-1.065 1.04-1.065 2.54 0 1.5 1.09 2.95 1.24 3.16.15.21 2.155 3.285 5.215 4.54.73.3 1.3.48 1.745.615.73.225 1.395.195 1.92.12.585-.085 1.8-.735 2.05-1.445.25-.71.25-1.32.175-1.445-.07-.125-.275-.2-.58-.355z"/>
+    </svg>
+    
+    <h2>Pay Online</h2>
+    <span style="font-size: xx-large;">VISA</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16" width="36px" height="24px">
+      <path fill="#FFFFFF" d="M15.245 8c0-2.455-1.125-4.646-2.888-6.1A7.95 7.95 0 0 0 8 0a7.95 7.95 0 0 0-4.357 1.9A7.95 7.95 0 0 0 .755 8c0 2.455 1.125 4.646 2.888 6.1A7.95 7.95 0 0 0 8 16a7.95 7.95 0 0 0 4.357-1.9A7.95 7.95 0 0 0 15.245 8z"/>
+      <path fill="#FFFFFF" d="M23.245 8a7.978 7.978 0 0 0-10.888-7.391A7.956 7.956 0 0 1 15.245 8a7.956 7.956 0 0 1-2.888 7.391A7.978 7.978 0 0 0 23.245 8z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" width="20px" height="24px">
+      <path fill="#FFFFFF" d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.92.21-9.84-1.96-14.74-6.53-3.13-2.73-7.1-7.43-11.92-14.09-6.28-8.65-11.24-19.12-14.85-31.42-3.62-12.3-5.43-23.75-5.43-34.34 0-14.83 3.91-26.68 11.75-35.54 6.7-7.43 14.87-11.21 24.51-11.33 4.47 0 9.77 1.34 15.91 4.02 6.13 2.68 10.15 4.02 12.06 4.02 2.34 0 6.64-1.5 12.89-4.52 6.25-3.02 12.06-4.36 17.43-4.02 6.47.67 12.16 2.85 17.06 6.53 4.9 3.69 8.35 8.16 10.35 13.4-10.27 6.15-15.3 14.1-15.08 23.86.22 8.38 3.51 15.35 9.87 20.92 6.36 5.58 13.62 8.7 21.78 9.38-2.67 8.39-6.02 15.68-10.05 21.9zm-46.73-108.7c-.55-6.04 1.45-12.04 6.02-18.01 4.58-5.97 10.77-9.88 18.58-11.72-.11 6.37-2.07 12.44-5.86 18.2-3.8 5.76-9.83 9.71-18.74 11.53z"/>
+    </svg>
+    <span style="font-size: xx-large;">Pay</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24px" height="24px">
+      <path fill="#FFFFFF" d="M47.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h13.2c-.6 3-2.3 5.5-4.9 7.3v6.1h7.9c4.6-4.3 7.3-10.6 7.3-17.9z"/>
+      <path fill="#FFFFFF" d="M24 48c6.6 0 12.1-2.2 16.2-5.9l-7.9-6.1c-2.2 1.5-5.1 2.4-8.3 2.4-6.4 0-11.8-4.3-13.7-10.2H2.1v6.3C6.2 42.6 14.4 48 24 48z"/>
+      <path fill="#FFFFFF" d="M10.3 28.2c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7v-6.3H2.1C.8 15.6 0 19.7 0 24s.8 8.4 2.1 11.5l8.2-7.3z"/>
+      <path fill="#FFFFFF" d="M24 9.6c3.6 0 6.8 1.2 9.4 3.6l7-7.1C36.1 2.4 30.6 0 24 0 14.4 0 6.2 5.4 2.1 13.5l8.2 6.3c1.9-5.9 7.3-10.2 13.7-10.2z"/>
+    </svg>
+    <span style="font-size: xx-large;">Pay</span>
+    
+    <h2>Good to know</h2>
+    <div class="links-container">
+        <h2>Reviews</h2>
+        <h3>Phoebe Wicks &#9734;&#9734;&#9734;&#9734;&#9734;</h3>
+        <p>Halex has been patient and kind in tutoring my 2 children. He has supported and further reinforced their learning in school, helped build their confidence and helped them prepare for exams. It’s been hugely beneficial to them both.</p>
+        <h3>Phoebe Wicks &#9734;&#9734;&#9734;&#9734;&#9734;</h3>
+        <p>Halex has been patient and kind in tutoring my 2 children. He has supported and further reinforced their learning in school, helped build their confidence and helped them prepare for exams. It’s been hugely beneficial to them both.</p>
+        <h4><a href="#" style="color: #fff; text-decoration: none;">View More...</a></h4> 
+        
+        <h2>Gallery</h2>
+        <div id="gallery" style="display: flex; flex-direction: column; gap: 20px;">Loading photos...</div>
+    </div> 
+        <p><small>&copy; 2026 @family.</small></p>
+    
+
+    <script id="anywhere_book_now_script" src="https://assets.setmore.com/integration/book-now/live/v1/anywhere-book-now.js"></script> 
+    <script async src="https://js.stripe.com/v3/pricing-table.js"></script>
+
+    <script>
+      const scriptUrl = 'https://script.google.com/macros/s/AKfycbzXqTDhdZiRj7PoWz06yM_qQg_JJh2XySwMCbVcLYQ4NCk8RJlonWdCFAlxBS-jhrmT/exec';
+
+      // FETCH GALLERY ONLY
+      fetch(scriptUrl + '?action=gallery').then(res => res.json()).then(data => {
+        const container = document.getElementById('gallery');
+        container.innerHTML = ''; 
+        data.forEach(file => {
+          container.innerHTML += `<div style="border: 1px solid #333; border-radius: 8px; overflow: hidden; margin-bottom:20px;">
+              <img src="https://drive.google.com/thumbnail?id=${file.id}&sz=w600" style="width:100%; display:block;">
+          </div>`;
+        });
+      });
+
+      // PREVENT PAGE JUMP ON POPUP LINKS
+      document.querySelectorAll('.anywhere-book-now-button').forEach(button => {
+        button.addEventListener('click', (e) => {
+          if(button.tagName === 'A') e.preventDefault();
+        });
+      });
+    </script>
+<script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
+
+        // YOUR STABLE APP CREDENTIAL ENTRIES
+        const firebaseConfig = {
+            apiKey: "AIzaSyAvpgvAa7Q3spLMhvewMFDEbwFIGI08lCA",
+            authDomain: "login-for-clients.firebaseapp.com",
+            projectId: "login-for-clients",
+            storageBucket: "login-for-clients.firebasestorage.app",
+            messagingSenderId: "968349612910",
+            appId: "1:968349612910:web:58aa5d5990161710531f7f",
+            measurementId: "G-43WQ0TYJX8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Target View Nodes
+        const loggedOutView = document.getElementById('loggedOutView');
+        const loggedInView = document.getElementById('loggedInView');
+        const container = document.getElementById('tutorCardsContainer');
+        const loginBtnText = document.querySelector('#loginBtn span');
+        const scriptUrl = 'https://script.google.com/macros/s/AKfycbz-ZKfLJOJOfn87B2IbklxKSOQKn8VF2SEIOljYXyQIjZ5mLAJ7I_bccW2wgP3htF8/exec';
+
+        // Engine loop to auto-build standardized cards securely from Sheet Data
+        function renderTutorCards(tutors) {
+            container.innerHTML = ''; 
+            
+            if (!tutors || tutors.length === 0) {
+                container.innerHTML = '<p style="color:#ccc; text-align:center; width:100%;">No active roster found in Google Sheets.</p>';
+                return;
+            }
+
+            tutors.forEach(tutor => {
+                // Check if quals exists and map it, otherwise return empty string
+                let qualListItems = tutor.quals && Array.isArray(tutor.quals) 
+                    ? tutor.quals.map(q => `<li>${q}</li>`).join('') 
+                    : '';
+                
+                container.innerHTML += `
+                    <div class="tutor-card">
+                        <div class="exp-badge">${tutor.experience || 'NEW'}</div>
+                        <div class="portrait">
+                            <img src="${tutor.portrait || 'https://via.placeholder.com/90x90.png?text=Photo'}" alt="${tutor.name || 'Tutor'}">
+                        </div>
+                        <h3 class="tutor-name">${tutor.name || 'Unnamed Tutor'}</h3>
+                        <div class="subjects">${tutor.subjects || 'Subjects TBA'}</div>
+                        <div class="slaptag">${tutor.slaptag || ''}</div>
+                        <div class="pitch">${tutor.pitch || ''}</div>
+                        <div class="quals">
+                            <ul>${qualListItems}</ul>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // The Security Watcher (Handles everything automatically!)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // 1. Show loading text while fetching from Google Sheets
+                container.innerHTML = '<p style="color:#d4af37; text-align:center; width:100%; font-style: italic;">Syncing Secure Roster...</p>';
+                loggedOutView.style.display = 'none';
+                loggedInView.style.display = 'block';
+
+                // 2. Fetch live data from your Apps Script
+                fetch(scriptUrl + '?action=tutors')
+                    .then(res => res.json())
+                    .then(data => {
+                        // 3. Build cards dynamically from the Google Sheet
+                        if (data.error) throw new Error(data.error);
+                        renderTutorCards(data); 
+                    })
+                    .catch(err => {
+                        console.error("Sync Error: ", err);
+                        container.innerHTML = '<p style="color:#ff4c4c; text-align:center; width:100%;">Error syncing roster from database. Please refresh.</p>';
+                    });
+
+            } else {
+                container.innerHTML = '';
+                loggedOutView.style.display = 'flex';
+                loggedInView.style.display = 'none';
+                if(loginBtnText) loginBtnText.innerText = "Sign in with Google";
+            }
+        });
+
+        // Trigger Google Popup Action Interface 
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            // Give user visual feedback that the popup is opening
+            if(loginBtnText) loginBtnText.innerText = "Authenticating...";
+
+            signInWithPopup(auth, provider).catch((err) => {
+                // If it fails or they close the popup, reset the button and alert
+                if(loginBtnText) loginBtnText.innerText = "Sign in with Google";
+                console.error("Auth Failure Occurred: ", err);
+                
+                // Only alert if it's an actual error, not just the user closing the window
+                if (err.code !== 'auth/popup-closed-by-user') {
+                    alert("Login Error: " + err.message); 
+                }
+            });
+        });
+
+        // Terminate Auth Session Token
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            signOut(auth);
+        });
+    </script>
+</body>
+</html>
